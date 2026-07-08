@@ -11,7 +11,7 @@ class Process implements ProcessInterface
        2 => array("pipe", "w") // STDERR
     );
 
-    public function __construct(string $pathname, array $descriptors = null)
+    public function __construct(string $pathname, ?array $descriptors = null)
     {
         $this->pathname = $pathname;
 

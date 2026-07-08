@@ -26,7 +26,7 @@ class VersionResolver implements VersionResolverInterface
      *
      * @param ProcessFactoryInterface|null $factory
      */
-    public function __construct(ProcessFactoryInterface $factory = null)
+    public function __construct(?ProcessFactoryInterface $factory = null)
     {
         if (is_null($factory)) {
             $factory = new ProcessFactory();

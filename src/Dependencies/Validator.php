@@ -35,7 +35,7 @@ class Validator
      * @param RepositoryInterface|null $config
      * @param VersionResolverInterface|null $versionResolver
      */
-    public function __construct(RepositoryInterface $config, VersionResolverInterface $versionResolver = null)
+    public function __construct(RepositoryInterface $config, ?VersionResolverInterface $versionResolver = null)
     {
         $this->versionResolver = $versionResolver ?: new VersionResolver();
 
@@ -79,7 +79,7 @@ class Validator
      * @return ValidationError|bool
      * @throws VersionResolverException
      */
-    public function validate(string $dependency, string $constraint = null)
+    public function validate(string $dependency, ?string $constraint = null)
     {
         // First we check for the dependency within all locations within the system $PATH,
         // otherwise we return a 'not found' validation error.
@@ -124,7 +124,7 @@ class Validator
      * @param string $constraint
      * @return bool
      */
-    protected function isActionableConstraint(string $constraint = null)
+    protected function isActionableConstraint(?string $constraint = null)
     {
         return !empty($constraint) && !is_null($constraint) && $constraint !== '*';
     }
@@ -138,7 +138,7 @@ class Validator
      * @param string $constraint
      * @return bool
      */
-    protected function isVersionConstrainable(string $dependency, string $constraint = null): bool
+    protected function isVersionConstrainable(string $dependency, ?string $constraint = null): bool
     {
         $versionConstrainableBinaries = (array) $this->config->get('binaries', []);
 
