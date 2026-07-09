@@ -10,5 +10,6 @@
     "wkhtmltopdf",
     "yarn",
     "gs",
-    "tesseract"
+    "tesseract",
+    "qpdf"
 ]
